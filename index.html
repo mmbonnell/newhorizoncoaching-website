@@ -126,7 +126,7 @@ dialog img{width:100%;border-radius:8px;margin-bottom:14px}
 .safety{flex-basis:100%;margin:8px 0 0;max-width:none;font-size:13px;line-height:1.6;border-top:1px solid var(--line);padding-top:16px}
 .safety b{color:var(--ink)}
 .cal-wrap{margin-top:20px}
-.cal-embed{min-height:120px;border-radius:12px;overflow:hidden}
+.cal-embed{min-height:120px;border-radius:12px;overflow:hidden;background:#fff}
 .cal-embed>div{width:100%;min-height:560px;overflow:auto}
 footer{background:var(--deep);border-top:1px solid var(--line);padding:36px 0;color:var(--soft);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
@@ -384,8 +384,9 @@ const showCal=()=>{
   box.dataset.slug=slug;$('cal-embed').append(box);
   const ns=slug.replace(/-/g,'');
   Cal('init',ns,{origin:'https://cal.com'});
-  Cal.ns[ns]('inline',{elementOrSelector:'#cal-'+slug,calLink:`${CAL}/${slug}`,config:{layout:'month_view',theme:'dark'}});
-  Cal.ns[ns]('ui',{theme:'dark',cssVarsPerTheme:{dark:{'cal-brand':'#d4a95a'}},hideEventTypeDetails:false,layout:'month_view'});
+  Cal.ns[ns]('inline',{elementOrSelector:'#cal-'+slug,calLink:`${CAL}/${slug}`,config:{layout:'month_view',theme:'light'}});
+  // Light theme: iPhone autofill paints typed text dark, which vanished on the dark theme.
+  Cal.ns[ns]('ui',{theme:'light',cssVarsPerTheme:{light:{'cal-brand':'#0f1c26'}},hideEventTypeDetails:false,layout:'month_view'});
 };
 const drawPkgs=()=>{
   $('b-pkgs').innerHTML=opts.map((p,i)=>`<button type="button" role="radio" class="pkg" aria-checked="${i===pick}" data-i="${i}">${p.label}<b>${p.price?'$'+p.price+' <small>CAD</small>':'Free'}</b>${p.tag||'&nbsp;'}</button>`).join('');
